@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Test Series - Rahul Sir</title>
+    <style>
+        /* Basic Setup */
+
+        :root {
+            --bg-color: #0f1117;
+            --highlight-color: #00f0ff;
+            --text-color: #ffffff;
+            --secondary-color: #1c1e26;
+            --font-main: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            cursor: url('/images/cursor.png'), auto;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            scroll-behavior: smooth;
+        }
+
+        button,
+        a {
+            cursor: url('/images/cursor.png'), auto;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--highlight-color), #25b5ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        /* Navbar */
+
+        nav {
+            display: flex;
+            padding: .6rem;
+            font-size: 1rem;
+            height: 5rem;
+            width: 100%;
+            justify-content: space-evenly;
+        }
+
+        nav img {
+            height: 4rem;
+            width: auto;
+        }
+
+        .nav-items {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .nav-item {
+            margin: .5rem;
+        }
+
+        .nav-item a {
+            color: var(--highlight-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item a:hover {
+            color: #008e9b;
+        }
+
+        /* Hero Section */
+        .typewriter {
+            display: inline;
+            font-size: clamp(2rem, 5vw, 5rem);
+            border-right: 2px solid #00eaff;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 1rem 1rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-top: 0px;
+            font-size: clamp(2rem, 5vw, 5rem);
+        }
+
+        .subText {
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 2rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .divider {
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(to right, var(--highlight-color), #00c0ff);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        header button {
+            height: 3rem;
+            width: 8rem;
+            background-color: var(--bg-color);
+            color: white;
+            border: 2px solid var(--highlight-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 14px;
+            font-size: 1rem;
+            box-shadow: 0 0 10px var(--highlight-color);
+        }
+
+        header button:hover {
+            background-color: var(--highlight-color);
+            color: var(--bg-color);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--highlight-color);
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .card-container img {
+            cursor: url('/images/cursor.png'), auto;
+            height: 15rem;
+            width: auto;
+            display: block;
+        }
+
+        .popup-info {
+            position: absolute;
+            top: 0;
+            top: 40%;
+            left: 80%;
+            height: 3rem;
+            width: 15rem;
+            background: #1a1e3f;
+            color: white;
+            border-radius: 12px;
+            padding: .4rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .card-container:hover .popup-info {
+            cursor: url('/images/cursor.png'), auto;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-info h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: #00eaff;
+        }
+
+        .popup-info p {
+            font-size: .6rem;
+            margin: 0;
+            color: #b0b8d1;
+        }
+
+        /* Test Card */
+        .test-series {
+            padding: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+        }
+
+        .test-card {
+            background: #111827;
+            border-radius: 16px;
+            padding: 1.5rem;
+            color: #fff;
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 2rem;
+        }
+
+        .test-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .test-icon {
+            background: #4f46e5;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .test-header h2 {
+            font-size: 1.4rem;
+        }
+
+        .test-metrics {
+            display: flex;
+            justify-content: space-evenly;
+            text-align: center;
+            background: #1f2937;
+            border-radius: 12px;
+            padding: 10px 0;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .metric-value {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .highlights {
+            margin-left: 1.5rem;
+            list-style: square;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 1rem;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: gold;
+            letter-spacing: 1px;
+        }
+
+
+        .cta-button {
+            background: linear-gradient(to right, #6366f1, #8b5cf6);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: url('/images/cursor.png'), auto;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.03);
+        }
+
+        /* Price CTA  */
+        .pricing-section {
+            background: #1f2937;
+            padding: 60px 20px;
+            text-align: center;
+            color: #fff;
+            border-radius: 20px;
+            margin: 1rem;
+            overflow: hidden;
+        }
+
+        .animate-section {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease-out forwards;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pricing-title {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .pricing-subtitle {
+            font-size: 1.1rem;
+            color: #d1d5db;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        .btn-cta {
+            background: linear-gradient(to right, #6366f1, #8b5cf6);
+            color: white;
+            padding: 14px 28px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: url('/images/cursor.png'), auto;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .animated-cta {
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(139, 92, 246, 0.7);
+            }
+
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            }
+        }
+
+        /* CTA note */
+        .cta-note {
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        footer {
+            background-color: #10121a;
+            padding: 2rem 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(-45deg, #00f0ff33, #008e9b33, #00f0ff33, #008e9b33);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            cursor: pointer;
+            margin: 1rem;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            background: var(--highlight-color);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* Footer  */
+        .site-footer {
+            background: var(--bg-color);
+            color: var(--text-color);
+            padding: 4rem 2rem 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .footer-brand img {
+            width: 150px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: var(--muted-color);
+        }
+
+        .footer-links h4,
+        .footer-socials h4 {
+            margin-bottom: 1rem;
+            color: var(--highlight-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--highlight-color);
+        }
+
+        .footer-socials .social-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-socials .social-icons a {
+            color: var(--text-color);
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .footer-socials .social-icons a:hover {
+            color: var(--highlight-color);
+            transform: scale(1.1);
+        }
+
+        .footer-socials {
+            flex-direction: row;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: var(--muted-color);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-links ul li {
+                display: inline-block;
+                margin: 0 10px;
+            }
+
+            .footer-socials .social-icons {
+                justify-content: center;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .btn-primary {
+                width: 100%;
+            }
+
+            .feature {
+                text-align: left;
+            }
+
+            nav img {
+                height: 2rem;
+                width: auto;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            nav {
+                justify-content: space-between;
+            }
+
+            .nav-items {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 5rem;
+                left: 0;
+                background: var(--bg-color);
+                padding: 1rem 0;
+                z-index: 1000;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-items.nav-open {
+                display: flex;
+            }
+
+            .nav-item {
+                text-align: center;
+                margin: 1rem 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav>
+        <img src="/images/logo.png">
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-items">
+            <div class="nav-item">
+                <a href="#">HOME</a>
+            </div>
+            <div class="nav-item">
+                <a href="#">PAST YEAR PAPERS</a>
+            </div>
+            <div class="nav-item">
+                <a href="#">COURSES</a>
+            </div>
+            <div class="nav-item">
+                <a href="#">TEST SERIES</a>
+            </div>
+            <div class="nav-item">
+                <a href="#">PRICING</a>
+            </div>
+            <div class="nav-item">
+                <a href="#">REFUND POLICY</a>
+            </div>
+            <div class="nav-item">
+                <a href="#">BLOGS</a>
+            </div>
+            <div class="nav-item">
+                <a href="#">CAREER</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <div class="wrapper">
+            <div class="card-container">
+                <img src="/images/Photo.png" alt="Rahul Sir" />
+
+                <div class="popup-info">
+                    <h3>Rahul Sir</h3>
+                    <p>15+ Years MBA Expert</p>
+                </div>
+            </div>
+        </div>
+
+        <h1>Master Your Exams</h1>
+        <h1 class="subText gradient-text">With Our <div class="typewriter" id="typewriter"></div>
+        </h1>
+        <br>
+        <div class="divider"></div>
+        <br>
+        <p>Get access to high-quality, exam-focused mock tests curated by Rahul Sir.</p>
+        <br>
+        <button onclick="window.location.href='http://127.0.0.1:3000/index.html#pricing'">Join Now</button><br>
+    </header>
+
+    <div class="test-series" id="test-series">
+        <div class="test-card">
+            <div class="test-header">
+                <div class="test-icon">CAT</div>
+                <h2>CAT 2025</h2>
+            </div>
+
+            <div class="test-metrics">
+                <div class="metric">
+                    <span class="metric-label">Questions</span><br>
+                    <span class="metric-value">66</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Duration</span><br>
+                    <span class="metric-value">120 mins</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Tests</span><br>
+                    <span class="metric-value">25</span>
+                </div>
+            </div>
+
+            <ul class="highlights">
+                <li>Adaptive Pattern</li>
+                <li>Percentile Prediction</li>
+                <li>Detailed Analytics</li>
+            </ul>
+
+            <div class="rating-row">
+                <div class="stars">★★★★</div>
+                <div class="rating">4/5</div>
+                <div class="reviews">(3,200+)</div>
+            </div>
+
+            <button class="cta-button">Start Practicing</button>
+        </div>
+        <div class="test-card">
+            <div class="test-header">
+                <div class="test-icon">XAT</div>
+                <h2>XAT 2025</h2>
+            </div>
+
+            <div class="test-metrics">
+                <div class="metric">
+                    <span class="metric-label">Questions</span><br>
+                    <span class="metric-value">66</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Duration</span><br>
+                    <span class="metric-value">120 mins</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Tests</span><br>
+                    <span class="metric-value">25</span>
+                </div>
+            </div>
+
+            <ul class="highlights">
+                <li>Adaptive Pattern</li>
+                <li>Percentile Prediction</li>
+                <li>Detailed Analytics</li>
+            </ul>
+
+            <div class="rating-row">
+                <div class="stars">★★★★★</div>
+                <div class="rating">5/5</div>
+                <div class="reviews">(3,200+)</div>
+            </div>
+
+            <button class="cta-button">Start Practicing</button>
+        </div>
+        <div class="test-card">
+            <div class="test-header">
+                <div class="test-icon">CAT</div>
+                <h2>CAT 2025</h2>
+            </div>
+
+            <div class="test-metrics">
+                <div class="metric">
+                    <span class="metric-label">Questions</span><br>
+                    <span class="metric-value">66</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Duration</span><br>
+                    <span class="metric-value">120 mins</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Tests</span><br>
+                    <span class="metric-value">25</span>
+                </div>
+            </div>
+
+            <ul class="highlights">
+                <li>Adaptive Pattern</li>
+                <li>Percentile Prediction</li>
+                <li>Detailed Analytics</li>
+            </ul>
+
+            <div class="rating-row">
+                <div class="stars">★★★★</div>
+                <div class="rating">4/5</div>
+                <div class="reviews">(3,200+)</div>
+            </div>
+
+            <button class="cta-button">Start Practicing</button>
+        </div>
+        <div class="test-card">
+            <div class="test-header">
+                <div class="test-icon">XAT</div>
+                <h2>XAT 2025</h2>
+            </div>
+
+            <div class="test-metrics">
+                <div class="metric">
+                    <span class="metric-label">Questions</span><br>
+                    <span class="metric-value">66</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Duration</span><br>
+                    <span class="metric-value">120 mins</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Tests</span><br>
+                    <span class="metric-value">25</span>
+                </div>
+            </div>
+
+            <ul class="highlights">
+                <li>Adaptive Pattern</li>
+                <li>Percentile Prediction</li>
+                <li>Detailed Analytics</li>
+            </ul>
+
+            <div class="rating-row">
+                <div class="stars">★★★★★</div>
+                <div class="rating">5/5</div>
+                <div class="reviews">(3,200+)</div>
+            </div>
+
+            <button class="cta-button">Start Practicing</button>
+        </div>
+        <div class="test-card">
+            <div class="test-header">
+                <div class="test-icon">CAT</div>
+                <h2>CAT 2025</h2>
+            </div>
+
+            <div class="test-metrics">
+                <div class="metric">
+                    <span class="metric-label">Questions</span><br>
+                    <span class="metric-value">66</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Duration</span><br>
+                    <span class="metric-value">120 mins</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Tests</span><br>
+                    <span class="metric-value">25</span>
+                </div>
+            </div>
+
+            <ul class="highlights">
+                <li>Adaptive Pattern</li>
+                <li>Percentile Prediction</li>
+                <li>Detailed Analytics</li>
+            </ul>
+
+            <div class="rating-row">
+                <div class="stars">★★★★</div>
+                <div class="rating">4/5</div>
+                <div class="reviews">(3,200+)</div>
+            </div>
+
+            <button class="cta-button">Start Practicing</button>
+        </div>
+        <div class="test-card">
+            <div class="test-header">
+                <div class="test-icon">XAT</div>
+                <h2>XAT 2025</h2>
+            </div>
+
+            <div class="test-metrics">
+                <div class="metric">
+                    <span class="metric-label">Questions</span><br>
+                    <span class="metric-value">66</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Duration</span><br>
+                    <span class="metric-value">120 mins</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Tests</span><br>
+                    <span class="metric-value">25</span>
+                </div>
+            </div>
+
+            <ul class="highlights">
+                <li>Adaptive Pattern</li>
+                <li>Percentile Prediction</li>
+                <li>Detailed Analytics</li>
+            </ul>
+
+            <div class="rating-row">
+                <div class="stars">★★★★★</div>
+                <div class="rating">5/5</div>
+                <div class="reviews">(3,200+)</div>
+            </div>
+
+            <button class="cta-button">Start Practicing</button>
+        </div>
+    </div>
+
+    <!-- Pricing CTA -->
+    <section id="pricing" class="pricing-section">
+        <div class="pricing-content animate-section">
+            <h2 class="pricing-title gradient-text">Affordable Plans for Every Aspirant</h2>
+            <p class="pricing-subtitle">Premium practice, mock tests, and analytics — starting at just ₹499.</p>
+            <a href="https://www.rahulsir.co.in/test-series" target="_blank" rel="noopener">
+                <button class="btn-cta animated-cta">Explore Plans</button>
+            </a>
+            <p class="cta-note">Trusted by thousands of serious test-takers.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="/images/logo.png" alt="Logo">
+                <p>Empowering Aspirants Nationwide</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Test Series</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-socials">
+                <h4>Connect with Us</h4>
+                <div class="social-icons">
+                    <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" target="_blank" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Rahul Sir. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Optional Script -->
+    <script>
+        const lines = [
+            "Test Series",
+            "Performance Tracking",
+            "AI Insights",
+            "Video solutions",
+            "24/7 Support"
+        ];
+
+        let currentLine = 0;
+        let currentChar = 0;
+        let isDeleting = false;
+        const speed = 100;
+        const eraseSpeed = 50;
+        const delayBetweenLines = 1500;
+        const element = document.getElementById("typewriter");
+
+        function type() {
+            const fullText = lines[currentLine];
+
+            if (isDeleting) {
+                currentChar--;
+                element.textContent = fullText.substring(0, currentChar);
+            } else {
+                currentChar++;
+                element.textContent = fullText.substring(0, currentChar);
+            }
+
+            let timeout = isDeleting ? eraseSpeed : speed;
+
+            if (!isDeleting && currentChar === fullText.length) {
+                timeout = delayBetweenLines;
+                isDeleting = true;
+            } else if (isDeleting && currentChar === 0) {
+                isDeleting = false;
+                currentLine = (currentLine + 1) % lines.length;
+                timeout = 500;
+            }
+
+            setTimeout(type, timeout);
+        }
+        type();
+
+        function toggleMenu() {
+            const navItems = document.querySelector('.nav-items');
+            navItems.classList.toggle('nav-open');
+        }
+    </script>
+</body>
+
+</html>
